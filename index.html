@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Football AI Analysis Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">⚽ Football AI <span>Analysis</span></div><div class="sub">ফুটবল ডেটা ও ম্যাচ বিশ্লেষণ ড্যাশবোর্ড</div></header>
+<main>
+<section class="notice"><b>ডেটা সতর্কতা:</b> এটি আপনার দেওয়া CSV ফাইলের snapshot। লাইভ স্কোর নয়; standings ও fixture সময় পরিবর্তিত হতে পারে।</section>
+<section class="stats" id="stats">
+ <article><small>আজকের ম্যাচ</small><strong id="fixtureCount">—</strong></article>
+ <article><small>Standings ডেটা</small><strong id="standingCount">—</strong></article>
+ <article><small>১০+ পজিশন ব্যবধান</small><strong id="gapCount">—</strong></article>
+ <article><small>কভার করা লীগ</small><strong id="leagueCount">—</strong></article>
+</section>
+<nav id="tabs">
+<button class="active" data-tab="fixtures">আজকের ম্যাচ</button>
+<button data-tab="gaps">Position Gap</button>
+<button data-tab="standings">League Table</button>
+<button data-tab="coverage">Data Coverage</button>
+</nav>
+<section class="panel active" id="fixtures">
+<h2>আজকের ম্যাচের তালিকা</h2>
+<div class="filters"><input id="fixtureSearch" placeholder="টিম / লীগ / দেশ খুঁজুন"><select id="statusFilter"><option value="">সব Standings</option><option>Verified</option><option>Unverified</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>সময় (BD)</th><th>লীগ / দেশ</th><th>Home</th><th>অবস্থান</th><th>Away</th><th>অবস্থান</th><th>ব্যবধান</th><th>ডেটা</th></tr></thead><tbody id="fixturesBody"></tbody></table></div>
+</section>
+<section class="panel" id="gaps"><h2>১০ বা তার বেশি পজিশন ব্যবধান</h2><div class="table-wrap"><table><thead><tr><th>সময়</th><th>লীগ</th><th>Home</th><th>Away</th><th>উচ্চ অবস্থানে</th><th>ব্যবধান</th><th>স্ট্যাটাস</th></tr></thead><tbody id="gapsBody"></tbody></table></div></section>
+<section class="panel" id="standings"><h2>League Standings</h2><div class="filters"><input id="leagueSearch" placeholder="দেশ / লীগ / টিম খুঁজুন"></div><div class="table-wrap"><table><thead><tr><th>দেশ</th><th>লীগ</th><th>Pos</th><th>টিম</th><th>খেলা</th><th>পয়েন্ট</th><th>GF</th><th>GA</th><th>GD</th></tr></thead><tbody id="standingsBody"></tbody></table></div></section>
+<section class="panel" id="coverage"><h2>ডেটা কভারেজ</h2><p class="muted">কোন লীগ ও কোন তারিখ পর্যন্ত ডেটা সংগ্রহ করা হয়েছে তা এখানে দেখানো হচ্ছে।</p><div class="table-wrap"><table><thead><tr><th>দেশ</th><th>লীগ</th><th>সিজন</th><th>ডেটা তারিখ</th><th>টিম</th><th>স্ট্যাটাস</th></tr></thead><tbody id="coverageBody"></tbody></table></div></section>
+<footer>Built from user-provided CSV data · No paid API required for this static dashboard.</footer>
+</main><script src="app.js"></script>
+</body></html>
